@@ -28,7 +28,6 @@ public class User
     private String email;
     @Column(nullable = false)
     private String password;
-
     private String phoneNumber;
     @Enumerated(EnumType.STRING)
     private Role role;
@@ -36,4 +35,9 @@ public class User
     private LocalDateTime createdAt;
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+    private String photoUrl;
+    private String address;
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean isActive =true;
 }
