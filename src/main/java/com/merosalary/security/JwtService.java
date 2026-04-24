@@ -62,7 +62,6 @@ public class JwtService {
   *
   *   */
     public String generateToken(User user){
-        //todo
         long now=System.currentTimeMillis();
         return Jwts.builder()
                 .subject(user.getEmail())
@@ -104,11 +103,5 @@ public class JwtService {
     private SecretKey getSignInKey(){
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
-        }
-
-
-
-
-
-
+    }
 }
