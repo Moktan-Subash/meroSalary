@@ -61,7 +61,7 @@ public class JwtService {
   *
   *
   *   */
-    public String generateToken(User user){
+    public static String generateToken(User user){
         long now=System.currentTimeMillis();
         return Jwts.builder()
                 .subject(user.getEmail())
