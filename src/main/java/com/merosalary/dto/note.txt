@@ -1,0 +1,34 @@
+what is this package dto and what we will do here>??
+ DTO = Data Transfer Object. Just a plain Java class that carries data in/out of your API.
+
+  ---
+  Why we need them
+
+  Right now your auth API would accept/return the full User entity — which leaks the password in responses. 😱
+
+  DTOs are clean "shapes" of JSON — only the fields you want exposed.
+
+  ---
+  3 DTOs to create in com.merosalary.dto:
+
+  1. RegisterRequest → what client sends when signing up
+  fullName, email, password, phoneNumber, role
+
+  2. LoginRequest → what client sends when logging in
+  email, password
+
+  3. AuthResponse → what server sends back after register/login
+  token, email, fullName, role
+
+  (Note: AuthResponse has no password! That's the whole point.)
+
+  ---
+  All 3 use same Lombok stack:
+
+  @Data
+  @Builder
+  @NoArgsConstructor
+  @AllArgsConstructor
+
+  Plain classes. No @Entity, no DB. Just fields + Lombok.
+

@@ -1,0 +1,107 @@
+Tiny class that does 3 things — provides PasswordEncoder, configures filter chain, sets which routes are public.
+
+  File: com.merosalary.security.SecurityConfig
+
+  Annotations on class:
+
+  @Configuration
+  @EnableWebSecurity
+  @RequiredArgsConstructor
+
+  Field (constructor-injected):
+
+  private final JwtAuthFilter jwtAuthFilter;
+
+  3 methods to define (all annotated @Bean):
+
+  1. PasswordEncoder passwordEncoder()
+  - Returns new BCryptPasswordEncoder()
+
+  2. AuthenticationManager authenticationManager(AuthenticationConfiguration config)
+  - Returns config.getAuthenticationManager()
+  - Throws Exception
+
+  3. SecurityFilterChain securityFilterChain(HttpSecurity http)
+  - Disable CSRF
+  - Permit /api/auth/** and /api/health for everyone
+  - All other requests → require auth
+  - Set session policy to STATELESS
+  - Add your jwtAuthFilter BEFORE UsernamePasswordAuthenticationFilter
+  - Returns http.build()
+  - Throws Exception
+
+  Pattern for method 3:
+
+  http
+      .csrf(csrf -> csrf.disable())
+      .authorizeHttpRequests(auth -> auth
+          .requestMatchers("/api/auth/**", "/api/health").permitAll()
+          .anyRequest().authenticated())
+      .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+      .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+  return http.build();
+
+
+  -----------------------------------------------------
+  SecurityConfig = Spring Security's rulebook 📋
+
+    This single file tells Spring Security HOW your app handles security. Without it, Spring Security uses its annoying defaults (login page, session cookies,
+    etc).
+
+    ---
+    What it does (4 jobs):
+
+    1. Provides PasswordEncoder 🔒
+
+    A bean that hashes passwords with BCrypt. AuthService will use this to:
+    - Hash password during register
+    - Compare password during login
+
+    Without this bean → AuthService can't be created → app won't start.
+
+    2. Provides AuthenticationManager 🎫
+
+    Spring Security's "credential checker". We don't write its logic — Spring builds it for us.
+
+    3. Configures the filter chain ⛓️
+
+    The most important part. Tells Spring:
+    - ✅ /api/auth/** (register, login) → public, no token needed
+    - ✅ /api/health → public
+    - 🔒 Everything else → token required
+    - 🚫 No CSRF (it's a stateless API, not a web form)
+    - 🚫 No sessions (stateless = pure JWT)
+    - 🛂 Add our JwtAuthFilter BEFORE Spring's default login filter
+
+    4. Wires our JwtAuthFilter into the chain 🔌
+
+    Without this line, our filter exists but never runs. We're plugging it into Spring Security's pipeline.
+
+    ---
+    Real-life analogy 🏢
+
+    Imagine your app is an office building:
+
+    - PasswordEncoder = ID card scanner
+    - AuthenticationManager = HR who approves new hires
+    - Filter chain = security checkpoints at the entrance
+    - JwtAuthFilter = the new ID-checker at the door
+    - permitAll() routes = lobby (anyone can enter)
+    - authenticated() routes = office floors (need ID badge)
+    - STATELESS = no memory between visits — show ID every time
+
+    ---
+    Without SecurityConfig:
+
+    - Spring shows its default login page (you saw this in Session 3 — the whitelabel issue)
+    - All endpoints need login
+    - Uses sessions (cookies) — bad for APIs
+    - Your JwtAuthFilter exists but does nothing
+
+    ---
+    After we add SecurityConfig:
+
+    - /api/auth/register and /api/auth/login work without token
+    - Every other endpoint requires JWT in Authorization: Bearer ... header
+    - JwtAuthFilter runs on every request, sets up SecurityContext
+

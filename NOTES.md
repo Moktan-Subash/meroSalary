@@ -7,6 +7,195 @@
 
 ---
 
+## MeroSalary – Feature List
+
+---
+
+# Employee (User)
+
+## Account & Verification
+
+* Signup / Login
+* SMS (OTP) verification
+* Email verification
+* KYC verification (National ID upload)
+* Guest mode until KYC approved (3–5 days)
+
+---
+
+## Profile & Employment
+
+* View employer/company
+* Job title
+* Employment history
+
+---
+
+## Dashboard
+
+* Monthly salary
+* Earned salary (current month)
+* Available withdrawal amount
+* Withdrawal fee shown
+
+---
+
+## Withdraw Salary
+
+* Request withdrawal
+* Select amount
+* Choose payout method:
+
+  * Bank account
+  * eSewa
+  * Khalti / IME Pay
+* View transaction status (pending / completed / failed)
+* Processing time (few hours)
+
+---
+
+## Transactions
+
+* Transaction history
+* Withdrawal records
+* Fees paid
+
+---
+
+## Notifications
+
+* Withdrawal updates
+* KYC status
+* Salary updates
+
+---
+
+## Savings Feature
+
+* Monthly saving option
+* Add money to savings
+* Earn interest
+* Withdraw savings anytime
+
+---
+
+## Payment Setup
+
+* Link bank account
+* Link digital wallets
+
+---
+
+# Employer
+
+## Employee Management
+
+* Add employees
+* Edit employees
+* Delete employees
+
+---
+
+## Salary Management
+
+* Set salary
+* Set payday
+* Update salary details
+
+---
+
+## Dashboard
+
+* Total company salary
+* Total withdrawals
+* Number of withdrawals
+* Employee count
+
+---
+
+## Transactions
+
+* View employee withdrawals
+* View total payout amount
+
+---
+
+## Company Setup
+
+* Add company details
+* Connect bank account
+
+---
+
+# Admin
+
+## User Management
+
+* Create / Read / Update / Delete employees
+* Create / Read / Update / Delete employers
+
+---
+
+## Transaction Control
+
+* View all transactions
+* Update transaction status
+* Monitor withdrawals
+
+---
+
+## System Control
+
+* Set withdrawal limits
+* Set withdrawal fees
+* Approve / reject KYC
+
+---
+
+## Analytics
+
+* Total users
+* Total withdrawals
+* Revenue stats
+* Activity logs
+
+---
+
+# DHUKUTI Feature (Future)
+
+* Create dhukuti group
+* Join group
+* Set:
+
+  * number of members
+  * daily contribution
+  * duration
+* Daily contribution tracking
+* Random selection (bingo system)
+* Payout lump sum to selected user
+* Transfer/priority option:
+
+  * user can sell position for fee
+* Transaction tracking
+
+---
+
+# Important Extra Features (Recommended)
+
+* Withdrawal limit control (30–40%)
+* Minimum withdrawal amount
+* Fraud detection (basic)
+* Account freeze option
+* Audit logs
+* Multi-withdrawal per month
+* Support / help section
+
+---
+
+*That's the complete feature list.*
+
+---
+
 ## Technical Theory — How It All Works Under the Hood
 
 ### 🌐 What is a REST API?
